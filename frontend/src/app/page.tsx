@@ -4,9 +4,13 @@ import * as React from "react"
 import { Shield, Lock, CreditCard, Radio, Globe } from "lucide-react"
 
 import { RegistrationForm } from "@/components/RegistrationForm"
+import { SignInForm } from "@/components/SignInForm"
 import { PasskeyModal } from "@/components/PasskeyModal"
 
+type AuthMode = "signup" | "signin"
+
 export default function Home() {
+  const [authMode, setAuthMode] = React.useState<AuthMode>("signup")
   const [isModalOpen, setIsModalOpen] = React.useState(false)
   const [customerName, setCustomerName] = React.useState("")
 
@@ -124,9 +128,40 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Right Side: Account Registration Form Card */}
-        <section className="lg:col-span-6 flex justify-center w-full">
-          <RegistrationForm onSuccess={handleRegistrationSuccess} />
+        {/* Right Side: Sign Up / Sign In */}
+        <section className="lg:col-span-6 flex flex-col items-center w-full gap-4">
+          <div className="flex w-full max-w-lg rounded-xl border border-border/60 bg-card/40 backdrop-blur-sm p-1">
+            <button
+              type="button"
+              onClick={() => setAuthMode("signup")}
+              className={[
+                "flex-1 rounded-lg py-2.5 text-sm font-semibold transition-all cursor-pointer",
+                authMode === "signup"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground",
+              ].join(" ")}
+            >
+              Create Account
+            </button>
+            <button
+              type="button"
+              onClick={() => setAuthMode("signin")}
+              className={[
+                "flex-1 rounded-lg py-2.5 text-sm font-semibold transition-all cursor-pointer",
+                authMode === "signin"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:text-foreground",
+              ].join(" ")}
+            >
+              Sign In
+            </button>
+          </div>
+
+          {authMode === "signup" ? (
+            <RegistrationForm onSuccess={handleRegistrationSuccess} />
+          ) : (
+            <SignInForm />
+          )}
         </section>
       </main>
 
