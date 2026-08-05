@@ -270,6 +270,9 @@ export default function DashboardPage() {
               The {selectedBankData.authMethod.split("·")[0].trim()} sign-in flow is
               being built by your team. Your account is registered and ready.
             </p>
+            <Link href={`/signup?bank=${selectedBankData.id}`} className="mt-4 inline-block bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition">
+              Continue to Sign Up
+            </Link>
           </motion.div>
         )}
       </main>
